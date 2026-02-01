@@ -1,0 +1,212 @@
+/* --- Global Reset --- */
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Main Card --- */
+.whole {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.whole h1 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* --- Form --- */
+.subwhole {
+  margin-bottom: 30px;
+}
+
+.content {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.text1 {
+  flex-grow: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.text1:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+input[type="time"] {
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+input[type="submit"] {
+  padding: 12px 25px;
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+input[type="submit"]:hover {
+  background-color: #27ae60;
+}
+
+/* --- List Item --- */
+.contaiiner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 15px 20px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border-left: 5px solid #3498db;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.contaiiner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Allows the text container to take available space */
+.contaiiner > div:first-child {
+  flex: 1 1 auto; 
+  margin-right: 15px; 
+}
+
+.contaiiner h3 {
+  margin: 0 0 5px 0;
+  color: #34495e;
+  font-size: 1.1rem;
+  
+  /* CRITICAL FIX: Forces long, unbreakable words to wrap */
+  word-break: break-all;
+}
+
+.contaiiner small {
+  color: #7f8c8d;
+  font-weight: 600;
+}
+
+/* --- Buttons --- */
+.buttons {
+  /* Prevent buttons from taking up too much horizontal space */
+  flex-shrink: 0; 
+  display: flex;
+  gap: 10px;
+}
+
+.buttons button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.buttons button:hover {
+  opacity: 0.9;
+}
+
+/* Edit Button (Yellow) */
+.buttons button:nth-child(1) {
+  background-color: #f1c40f;
+  color: #fff;
+}
+
+/* Delete Button (Red) */
+.buttons button:nth-child(2) {
+  background-color: #e74c3c;
+  color: white;
+}
+
+/* --- Edit Modal Overlay --- */
+.editContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.editContainer > div {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 350px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.editContainer h3 {
+  margin-top: 0;
+  text-align: center;
+  color: #2c3e50;
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.editForm input[type="text"] {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.editForm input[type="submit"] {
+  background-color: #3498db;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.editContainer button {
+  padding: 10px;
+  background-color: #95a5a6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.editContainer button:hover {
+  background-color: #7f8c8d;
+}
